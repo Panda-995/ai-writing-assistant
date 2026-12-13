@@ -1,103 +1,48 @@
-# 妙笔生花 - AI 智能写作助手 (AI Writing Assistant)
+# 妙笔生花 · AI 写作助手
 
-**妙笔生花** 是一款基于 Google Gemini 和 OpenAI 技术的现代化智能写作辅助工具。它能够深度分析文章内容，提供从基础纠错到逻辑重构的全方位建议，帮助创作者打磨出更优质的内容。
+写完一篇长文，先看逻辑树里有没有缺失的论据，再逐条核对错字和病句。妙笔生花把这两步放在同一页，还能给出备选标题和全文润色稿，方便对照原文修改，最后导出 Word 文档。
 
-![License](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)
-![React](https://img.shields.io/badge/React-18-61DAFB.svg)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6.svg)
-![Vite](https://img.shields.io/badge/Vite-5.0-646CFF.svg)
-![TailwindCSS](https://img.shields.io/badge/Tailwind-3.4-38B2AC.svg)
+[模型请求实现](services/geminiService.ts) · [Word 导出](services/exportService.ts) · [反馈问题](https://github.com/Panda-995/ai-writing-assistant/issues)
 
-## ✨ 功能特性
+## 本地启动
 
-*   **全方位评分体系**：从总分、可读性、逻辑性、情感共鸣、创意度五个维度对文章进行量化评估。
-*   **智能纠错与润色**：自动检测错别字、语法错误、标点误用，并提供专业的润色建议。
-*   **逻辑结构可视化**：利用 D3.js 生成文章逻辑树状图，直观展示核心论点与支撑论据的层次结构。
-*   **爆款标题分析**：分析当前标题的吸引力，预测传播潜质，并生成多个高点击率的替代标题。
-*   **全文智能重写**：保留原意和语调的前提下，生成一份经过全面优化的润色版本。
-*   **多模型支持**：默认支持 **Google Gemini (Flash/Pro)**，兼容 **OpenAI (GPT-4o)** 及其他兼容接口。
-*   **便捷导出**：支持一键将润色后的内容导出为格式良好的 Word (.docx) 文档。
-*   **现代化 UI/UX**：响应式设计，支持深色模式 (Dark Mode)，提供流畅的写作与阅读体验。
-
-## 🛠 技术栈
-
-*   **核心框架**: [React 18](https://react.dev/)
-*   **构建工具**: [Vite](https://vitejs.dev/)
-*   **语言**: [TypeScript](https://www.typescriptlang.org/)
-*   **样式**: [Tailwind CSS](https://tailwindcss.com/)
-*   **AI SDK**: [@google/genai](https://www.npmjs.com/package/@google/genai) (Gemini 2.0/1.5)
-*   **数据可视化**: [D3.js](https://d3js.org/)
-*   **文档处理**: [docx](https://docx.js.org/) (Word Export)
-*   **Markdown 渲染**: [react-markdown](https://github.com/remarkjs/react-markdown)
-*   **容器化**: Docker + Nginx
-
-## 🚀 快速开始 (本地开发)
-
-### 前置要求
-*   Node.js >= 18
-*   有效的 Google Gemini API Key 或 OpenAI API Key
-
-### 1. 安装依赖
+建议使用 Node.js 22 LTS 和 npm。项目采用 React 18、TypeScript 和 Vite 5。
 
 ```bash
+git clone https://github.com/Panda-995/ai-writing-assistant.git
+cd ai-writing-assistant
 npm install
-```
-
-### 2. 配置环境变量
-
-虽然应用支持在界面中配置 API Key，但开发时推荐创建 `.env` 文件：
-
-```env
-# .env 文件
-API_KEY=your_google_gemini_api_key
-```
-
-### 3. 启动开发服务器
-
-```bash
 npm run dev
 ```
 
-访问 `http://localhost:5173` 即可开始使用。
+打开终端显示的地址，通常是 [localhost:5173](http://localhost:5173)。要检查生产构建，依次执行 `npm run build` 和 `npm run preview`。
 
-## 🐳 Docker 部署
+## 第一次分析
 
-项目包含完整的 `Dockerfile` 和 Nginx 配置，支持一键容器化部署。
+1. 在设置中选择服务商，填入自己的 API Key 和该服务商支持的模型名。
+2. 先贴一段不含敏感信息的短文。分析完成后，查看可读性、逻辑、情感和创意评分，再对照具体修改意见。评分只用来辅助判断。
+3. 展开逻辑树核对结构。导出润色稿前，尤其要检查人名、数字、引文和图片。
 
-### 1. 构建镜像
+| 接口 | 怎么填 |
+| --- | --- |
+| Gemini | 使用 Google 的密钥和可用模型。直连时可留空自定义地址。 |
+| OpenAI | 直连时留空自定义地址。兼容接口填服务根地址，例如 `https://example.com`，程序会追加 `/v1/chat/completions`。 |
+
+如果出现 `404`，先排查地址里是否重复了 `/v1`；如果浏览器提示跨域错误，确认服务商允许从当前网页发起请求。
+
+## Docker 部署
+
+在仓库根目录运行，访问 [localhost:3000](http://localhost:3000)：
 
 ```bash
-docker build -t ai-writing-assistant .
+docker build -t ai-writing-assistant:local .
+docker run -d --name ai-writing-assistant -p 127.0.0.1:3000:3000 ai-writing-assistant:local
 ```
 
-### 2. 运行容器
+[Dockerfile](Dockerfile) 用 Nginx 托管静态文件，运行容器时传入 `-e API_KEY=...` 不会改写已构建的前端。建议从网页设置填写密钥，不要把真实密钥打进镜像或发布到公共站点。
 
-您可以直接在运行命令中注入 API Key，或者在 Web 界面中手动设置。
+**数据去向：** 设置保存在当前浏览器的 `localStorage`；发起分析时，正文会发送到选定的模型服务。请保留原稿，不要把浏览器设置当作文章备份。
 
-```bash
-# 方式一：注入环境变量
-docker run -d -p 3000:3000 \
-  -e API_KEY=your_api_key_here \
-  --name writing-assistant \
-  ai-writing-assistant
+## 许可证
 
-# 方式二：不注入 Key (用户需在网页设置中自行填写)
-docker run -d -p 3000:3000 \
-  --name writing-assistant \
-  ai-writing-assistant
-```
-
-访问 `http://localhost:3000` 使用应用。
-
-## ⚙️ 模型配置
-
-点击应用右上角的 **设置 (齿轮图标)** 可以进行高级配置：
-
-*   **AI 提供商**: 切换 Google Gemini 或 OpenAI。
-*   **API URL**: 如果使用 OpenAI 或 Gemini 的反向代理服务，可在此填入 Base URL。
-*   **模型名称**: 自定义使用的模型版本 (如 `gemini-2.5-flash`, `gpt-4o`)。
-
-## 📄 开源协议
-
-本项目采用 [AGPL-3.0](LICENSE) 开源协议。
-您可以自由地使用、修改和分发本项目，但请保留版权声明；若基于本项目对外提供网络服务，需同样以 AGPL-3.0 开源。
+[AGPL-3.0](LICENSE)
