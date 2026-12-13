@@ -1,5 +1,11 @@
 # 妙笔生花 · AI 写作助手
 
+![React 18](https://img.shields.io/badge/React-18-61DAFB.svg)
+![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178C6.svg)
+![Tailwind CSS CDN](https://img.shields.io/badge/Tailwind-CDN-38B2AC.svg)
+![Vite 5](https://img.shields.io/badge/Vite-5-646CFF.svg)
+[![AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
+
 写完一篇长文，先看逻辑树里有没有缺失的论据，再逐条核对错字和病句。妙笔生花把这两步放在同一页，还能给出备选标题和全文润色稿，方便对照原文修改，最后导出 Word 文档。
 
 [模型请求实现](services/geminiService.ts) · [Word 导出](services/exportService.ts) · [反馈问题](https://github.com/Panda-995/ai-writing-assistant/issues)
