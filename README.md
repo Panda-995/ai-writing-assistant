@@ -52,3 +52,15 @@ docker run -d --name ai-writing-assistant -p 127.0.0.1:3000:3000 ai-writing-assi
 ## 许可证
 
 [AGPL-3.0](LICENSE)
+
+---
+
+## Support | 支持
+
+如果这个项目对你有帮助，欢迎赞赏支持！
+
+<p align="center">
+  <img src=".github/赞赏码.png" width="200" alt="赞赏码">
+  <br>
+  <sub>赞赏码</sub>
+</p>
